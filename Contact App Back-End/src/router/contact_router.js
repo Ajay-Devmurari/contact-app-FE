@@ -1,0 +1,112 @@
+const express = require("express");
+const db = require("../config/db");
+const { error } = require("console");
+const router = express.Router();
+
+// get all contact
+router.get("/", async (req, res) => {
+  try {
+    const result = await db.query("SELECT * FROM contact");
+    return res.json(result.rows);
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
+});
+
+// get single contact by name
+router.get("/:name", async (req, res) => {
+  try {
+    const { name } = req.params;
+    const result = await db.query("SELECT * FROM contact WHERE name LIKE $1 OR email LIKE $1 OR phone_no LIKE $1", [   
+      `%${name}%`,
+    ]);
+    return res.json(result.rows);
+  } catch (error) {
+    return res.status(404).json({ error: error.error });
+  }
+});
+
+// add contact by detail like name , email , phoneno
+router.post("/", async (req, res) => {
+  try {
+    const { name, email, phone_no } = req.body;
+    if (!name || !phone_no) {
+      return res.status(400).json({ message: "All fields are required" });
+    }
+    const result = await db.query(
+      "INSERT INTO contact (name, email, phone_no) VALUES ($1, $2, $3) RETURNING *",
+      [name, email, phone_no]
+    );
+    return res.status(201).json({
+      message: "Contact added",
+      contact: result.rows[0],
+    });
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
+});
+
+// update user by id
+router.put("/:id", async (req, res) => {
+  try {
+    const id = req.params.id;
+    const { name, email, phone_no } = req.body;
+    if (!name) {
+      return res.status(400).json({ message: "New name is required" });
+    }
+
+    const result = await db.query(
+      `UPDATE contact 
+       SET name = $1, email = $2, phone_no = $3
+       WHERE id = $4
+       RETURNING *`,
+      [name, email, phone_no, id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ message: "Contact not found" });
+    }
+
+    return res.status(200).json({
+      message: "Contact updated",
+      contact: result.rows[0],
+    });
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
+});
+
+// when execute without enter user name
+router.delete("/", (req, res) => {
+  return res.status(400).json({ message: "Name is required in URL" });
+});
+
+// Delete contact by name
+router.delete("/:name", async (req, res) => {
+  try {
+    const { name } = req.params;
+    if (!name) {
+      return res.status(400).json({ message: "Name is required" });
+    }
+
+    const result = await db.query(
+      `DELETE FROM contact
+       WHERE LOWER(name) = LOWER($1)
+       RETURNING *`,
+      [name]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ message: "Contact not found" });
+    }
+
+    return res.status(200).json({
+      message: "Contact deleted",
+      deleted_contact: result.rows[0],
+    });
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
+});
+
+module.exports = router;

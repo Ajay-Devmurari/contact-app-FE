@@ -1,0 +1,47 @@
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-6">
+  @if (contacts$ | async; as contacts) { @for (c of contacts; track c.id) {
+
+  <div
+    class="p-5 border border-gray-200 rounded-xl shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 bg-white flex flex-col justify-between h-full"
+  >
+    <!-- Contact Info -->
+    <div>
+      <p class="text-lg font-semibold text-gray-900 mb-1 truncate">#{{c.id}} {{ c.name }}</p>
+      <p class="text-sm text-gray-500 mb-1">
+        <span class="font-medium text-gray-700">Email:</span> {{ c.email }}
+      </p>
+      <p class="text-sm text-gray-500">
+        <span class="font-medium text-gray-700">Phone:</span> {{ c.phone_no }}
+      </p>
+    </div>
+
+    <!-- Action Buttons -->
+
+    <div class="mt-4 flex gap-2 justify-end">
+      <button
+        routerLink="/contact-form/{{c.id}}"
+        class="flex items-center gap-1 text-sm text-blue-600 bg-blue-100 rounded-md px-2 py-1 hover:bg-blue-200 hover:text-blue-700 transition-colors duration-200"
+      >
+        <span class="material-icons text-[16px]"></span>
+        Update
+      </button>
+      <button
+        type="button"
+        (click)="deleteContact(c.name)"
+        class="flex items-center gap-1 text-sm text-red-600 bg-red-100 rounded-md px-2 py-1 hover:bg-red-200 hover:text-red-700 transition-colors duration-200"
+      >
+        <span class="material-icons text-[16px]"></span>
+        Delete
+      </button>
+    </div>
+  </div>
+
+  } }
+</div>
+
+<button
+  (click)="gotoAddContact()"
+  class="fixed bottom-6 right-6 py-4 px-8 font-bold bg-black hover:bg-white text-white hover:text-black rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 font-sans"
+>
+  Add Contact
+</button>

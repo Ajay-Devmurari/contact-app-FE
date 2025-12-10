@@ -1,0 +1,54 @@
+<button
+  routerLink="/"
+  class="fixed bottom-6 left-6 py-4 px-8 font-bold bg-black hover:bg-white text-white hover:text-black rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 font-sans"
+>
+  Back
+</button>
+
+<div class="min-h-screen flex flex-col items-center justify-center">
+  <div class="max-h-screen flex items-center justify-center px-4">
+    <div class="bg-white/95 backdrop-blur-lg p-10 rounded-3xl shadow-2xl w-full max-w-md">
+      <h2 class="text-3xl font-extrabold text-center text-gray-900 mb-8">
+        {{ EditMode() ? 'Edit' : 'Add' }} contact
+      </h2>
+
+      <!-- <pre>
+        <p>{{form.value | json}}</p>
+      </pre> -->
+      <form class="space-y-6" [formGroup]="form">
+        <div class="space-y-4">
+          <input
+            type="text"
+            name="name"
+            placeholder="Full Name"
+            formControlName="name"
+            class="input-box h-12 text-lg"
+          />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            formControlName="email"
+            class="input-box h-12 text-lg"
+          />
+          <input
+            type="number"
+            placeholder="Phone Number"
+            formControlName="phone_no"
+            class="input-box h-12 text-lg"
+          />
+        </div>
+
+        <button
+          type="submit"
+          (click)="saveContact()"
+          [disabled]="form.invalid"
+          class="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white py-3 rounded-xl text-lg font-semibold shadow-md transition"
+        >
+          Save Contact
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

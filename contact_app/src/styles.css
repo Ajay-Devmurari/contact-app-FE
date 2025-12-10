@@ -1,0 +1,17 @@
+/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+
+@layer utilities {
+  .body {
+    @apply min-h-screen bg-gray-800;
+  }
+}
+@layer components {
+  .input-box {
+    @apply w-full border border-gray-300 rounded-xl px-4 outline-none
+           focus:border-blue-500 transition bg-white shadow-sm;
+  }
+}
+
+
+
