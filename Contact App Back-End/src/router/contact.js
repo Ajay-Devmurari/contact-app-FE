@@ -1,5 +1,6 @@
 const express = require("express");
 const db = require("../config/db");
+const s3Util = require("../config/s3-util");
 const { error } = require("console");
 const router = express.Router();
 
@@ -7,7 +8,17 @@ const router = express.Router();
 router.get("/", async (req, res) => {
   try {
     const result = await db.query("SELECT * FROM contact");
-    return res.json(result.rows);
+
+    const promiseAll = result.rows.map(async (e) => {
+      if (e.image_url) {
+        e.image = await s3Util.getUploadedPresignedUrl(e.image_url);
+      }
+      return e;
+    });
+
+    const signedImagesContacts = await Promise.all(promiseAll);
+
+    return res.json(signedImagesContacts);
   } catch (error) {
     return res.status(500).json({ error: error.message });
   }
