@@ -30,13 +30,13 @@ router.get("/:id", async (req, res) => {
 // add contact by detail like name , email , phoneno
 router.post("/", async (req, res) => {
   try {
-    const { name, email, phone_no } = req.body;
+    const { name, email, phone_no, image_url } = req.body;
     if (!name || !phone_no) {
       return res.status(400).json({ message: "All fields are required" });
     }
     const result = await db.query(
-      "INSERT INTO contact (name, email, phone_no) VALUES ($1, $2, $3) RETURNING *",
-      [name, email, phone_no]
+      "INSERT INTO contact (name, email, phone_no, image_url) VALUES ($1, $2, $3, $4) RETURNING *",
+      [name, email, phone_no, image_url]
     );
     return res.status(201).json({
       message: "Contact added",
@@ -51,17 +51,17 @@ router.post("/", async (req, res) => {
 router.put("/:id", async (req, res) => {
   try {
     const id = req.params.id;
-    const { name, email, phone_no } = req.body;
+    const { name, email, phone_no, image_url } = req.body;
     if (!name) {
       return res.status(400).json({ message: "New name is required" });
     }
 
     const result = await db.query(
       `UPDATE contact 
-       SET name = $1, email = $2, phone_no = $3
-       WHERE id = $4
+       SET name = $1, email = $2, phone_no = $3, image_url = $4
+       WHERE id = $5
        RETURNING *`,
-      [name, email, phone_no, id]
+      [name, email, phone_no, image_url, id]
     );
 
     if (result.rows.length === 0) {
