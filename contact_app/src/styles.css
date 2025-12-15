@@ -9,7 +9,7 @@
 @layer components {
   .input-box {
     @apply w-full border border-gray-300 rounded-xl px-4 outline-none
-           focus:border-blue-500 transition bg-white shadow-sm;
+           focus:border-blue-500 transition bg-white shadow-sm placeholder:text-gray-400;
   }
 }
 
