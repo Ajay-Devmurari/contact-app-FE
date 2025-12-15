@@ -5,6 +5,7 @@ import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angu
 import { toSignal } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
 import { JsonPipe } from '@angular/common';
+import { phoneNumberValidator } from '../../validators/phone-number.validator';
 
 @Component({
   selector: 'app-contact-form',
@@ -42,7 +43,7 @@ export class ContactForm {
   form = this.fb.group({
     name: ['', [Validators.required]],
     email: ['', [Validators.email, Validators.required]],
-    phone_no: ['', [Validators.required, Validators.minLength(10)]],
+    phone_no: ['', [Validators.required, phoneNumberValidator(10)]],
     image_url: [''],
   });
 
