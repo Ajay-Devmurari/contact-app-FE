@@ -12,6 +12,10 @@ export class Services {
     return this.api.get<any>(`${environment.API_URL}/contacts`);
   }
 
+  getContactId(id: string) {
+    return this.api.get<any>(`${environment.API_URL}/contacts/${id}`);
+  }
+
   addContact(contact: any) {
     return this.api.post<any>(`${environment.API_URL}/contacts`, contact);
   }

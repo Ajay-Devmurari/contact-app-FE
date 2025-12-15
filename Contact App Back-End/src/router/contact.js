@@ -14,13 +14,14 @@ router.get("/", async (req, res) => {
 });
 
 // get single contact by name
-router.get("/:name", async (req, res) => {
+router.get("/:id", async (req, res) => {
   try {
-    const { name } = req.params;
-    const result = await db.query("SELECT * FROM contact WHERE name LIKE $1 OR email LIKE $1 OR phone_no LIKE $1", [   
-      `%${name}%`,
+    const { id } = req.params;
+    const result = await db.query("SELECT * FROM contact WHERE id = $1", [   
+      id
     ]);
-    return res.json(result.rows);
+    const [row1] = result.rows;
+    return res.json(row1 || { message: "contat not found"});
   } catch (error) {
     return res.status(404).json({ error: error.error });
   }
