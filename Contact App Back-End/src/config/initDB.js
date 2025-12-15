@@ -13,7 +13,9 @@ async function intiDB() {
     await db.query(query);
     console.log("Table created");
   } catch (error) {
-    console.error("Failed to create table", error.error);
+    console.error("Failed to create table", error);
+  } finally {
+    process.exit();
   }
 }
 intiDB();
