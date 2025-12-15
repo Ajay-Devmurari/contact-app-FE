@@ -4,11 +4,12 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
+import { JsonPipe } from '@angular/common';
 
 @Component({
   selector: 'app-contact-form',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [FormsModule, ReactiveFormsModule, RouterLink, JsonPipe],
   templateUrl: './contact-form.html',
   styleUrl: './contact-form.css',
 })
@@ -42,7 +43,7 @@ export class ContactForm {
     name: ['', [Validators.required]],
     email: ['', [Validators.email, Validators.required]],
     phone_no: ['', [Validators.required, Validators.minLength(10)]],
-    image_url: ['', [Validators.required]],
+    image_url: [''],
   });
 
   async saveContact() {
