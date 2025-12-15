@@ -17,6 +17,33 @@
       </pre> -->
       <form class="space-y-6" [formGroup]="form">
         <div class="space-y-4">
+          <!-- Image Upload -->
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-gray-700">
+              Profile Image
+            </label>
+
+            <input
+              type="file"
+              accept="image/*"
+              #image
+              (change)="onImageSelect($event)"
+              class="w-full text-sm text-gray-700 hidden
+                    file:mr-4 file:py-2 file:px-4
+                    file:rounded-full file:border-0
+                    file:text-sm file:font-semibold
+                    file:bg-blue-50 file:text-blue-700
+                    hover:file:bg-blue-100 cursor-pointer"
+            />
+
+            <!-- Preview -->
+              <img
+                (click)="image.click()"
+                [src]="imagePreview || 'https://placehold.co/200x200?text=NA'"
+                class="mt-3 h-24 w-24 object-cover rounded-xl shadow cursor-pointer"
+              />
+          </div>
+
           <input
             type="text"
             name="name"
@@ -36,13 +63,6 @@
             type="number"
             placeholder="Phone Number"
             formControlName="phone_no"
-            class="input-box h-12 text-lg"
-          />
-
-          <input
-            type="text"
-            placeholder="upload image"
-            formControlName="image_url"
             class="input-box h-12 text-lg"
           />
         </div>

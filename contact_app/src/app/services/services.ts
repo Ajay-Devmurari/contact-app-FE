@@ -15,6 +15,27 @@ export class Services {
   getContactId(id: string) {
     return this.api.get<any>(`${environment.API_URL}/contacts/${id}`);
   }
+  getUploadPresignedUrl(path: string, filename: string) {
+    return this.api.get<{
+      success: boolean;
+      data: {
+        uploadUrl: string;
+        key: string;
+      };
+    }>(`${environment.API_URL}/s3/upload-url`, {
+      params: { path, filename },
+    });
+  }
+
+  getFileSignedUrl(key: string) {
+    return this.api.get<{
+      success: boolean;
+      data: { url: string };
+    }>(`${environment.API_URL}/s3/file-url`, {
+      params: { key },
+    });
+  }
+
 
   addContact(contact: any) {
     return this.api.post<any>(`${environment.API_URL}/contacts`, contact);
